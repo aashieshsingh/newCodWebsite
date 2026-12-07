@@ -19,7 +19,7 @@
         "@astrojs/sitemap": "^3.3.0",
         "@tailwindcss/vite": "^4.0.14",
         "@types/aos": "^3.0.7",
-        "astro": "^5.5.3",
+        "astro": "^7.3.8",
         "lucide-astro": "^0.483.0",
         "prettier": "^3.5.3",
         "prettier-plugin-astro": "^0.14.1"
