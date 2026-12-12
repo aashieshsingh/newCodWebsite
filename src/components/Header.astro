@@ -30,47 +30,30 @@ const isCurrentPage = (link: string) => {
 
 <header class="fixed top-[30px] z-50 w-full left-0">
     <div class="site-container mx-auto px-4 mt-4">
-        <div class="flex justify-between items-center bg-white py-4 rounded-lg px-4 border-black border">
+        <div class="flex justify-between items-center site-header-surface py-4 rounded-lg px-4 border-black border">
             <Logo />
-            <nav class="relative flex items-center gap-2 lg:gap-8" aria-label="Site Navigation">
+            <nav class="relative flex items-center gap-2 2xl:gap-6 2xl:flex-1 2xl:ml-16" aria-label="Site Navigation">
                 {/* Desktop Menu */}
-                <ul class="hidden lg:flex lg:gap-8 items-center">
+                <ul class="hidden 2xl:flex 2xl:flex-1 2xl:justify-between 2xl:gap-2 items-center">
                     {
                         headerMenu.map((item, index) => (
                             <li class="relative group">
                                 <div class="flex items-center gap-1">
-                                    <a
-                                        href={item.link}
-                                        target={item.target || "_self"}
-                                        rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
-                                        class:list={[
-                                            'text-small font-medium rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-nav-text-active',
-                                            isCurrentPage(item.link)
-                                                ? 'text-nav-text-current font-semibold'
-                                                : 'text-nav-text hover:text-nav-text-hover',
-                                        ]}
-                                        aria-current={isCurrentPage(item.link) ? 'page' : undefined}
-                                    >
-                                        {item.name}
-                                        {item.children && item.showArrow && (
-                                            <ChevronDown
-                                                size={16}
-                                                class="transform transition-transform inline-block ml-1"
-                                                aria-hidden="true"
-                                            />
-                                        )}
-                                    </a>
-                                    {item.children && (
-                                        <button
-                                            type="button"
-                                            class="sr-only"
-                                            aria-expanded="false"
-                                            aria-label={item.name}
-                                        />
+                                    {item.children ? (
+                                        <button type="button" class="desktop-submenu-toggle inline-flex items-center gap-1 text-small font-medium rounded-md px-2 py-2 text-nav-text hover:text-nav-text-hover" aria-expanded="false" aria-controls={`submenu-${index}`}>
+                                            {item.name}<ChevronDown size={16} aria-hidden="true" />
+                                        </button>
+                                    ) : (
+                                        <a href={item.link} target={item.target || '_self'} rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+                                            class:list={['text-small font-medium rounded-md px-2 py-2 whitespace-nowrap', item.name === 'Login' && 'border-2 border-primary', isCurrentPage(item.link) ? 'text-nav-text-current font-semibold' : 'text-nav-text hover:text-nav-text-hover']}
+                                            aria-current={isCurrentPage(item.link) ? 'page' : undefined}>
+                                            {item.name}
+                                        </a>
                                     )}
                                 </div>
                                 {item.children && (
                                     <ul
+                                        id={`submenu-${index}`}
                                         class:list={[
                                             'submenu absolute mt-2 bg-nav-submenu-bg border-black border rounded-md min-w-[200px] transition-all duration-200 opacity-0 invisible overflow-hidden z-50',
                                             index === headerMenu.length - 1 ? 'right-0' : 'left-0',
@@ -105,8 +88,9 @@ const isCurrentPage = (link: string) => {
 
                 {/* Mobile Menu Button */}
                 <button
-                    class="mobile-menu-button relative z-30 p-2 border-none cursor-pointer bg-transparent lg:hidden"
+                    class="mobile-menu-button relative z-30 p-2 border-none cursor-pointer bg-transparent 2xl:hidden"
                     aria-label="Toggle Menu"
+                    aria-controls="mobile-menu"
                     aria-expanded="false"
                 >
                     <span class="menu-icon block">
@@ -119,7 +103,8 @@ const isCurrentPage = (link: string) => {
 
                 {/* Mobile Menu Panel */}
                 <div
-                    class="mobile-menu fixed inset-0 z-20 px-8 pt-20 bg-primary lg:hidden hidden opacity-0 scale-95 transform transition-all duration-200 ease-out overflow-y-auto"
+                    id="mobile-menu"
+                    class="mobile-menu fixed inset-0 z-20 px-8 pt-20 bg-primary 2xl:hidden hidden opacity-0 scale-95 transform transition-all duration-200 ease-out overflow-y-auto"
                 >
                     <ul class="flex flex-col gap-4">
                         {
@@ -127,7 +112,7 @@ const isCurrentPage = (link: string) => {
                                 <li>
                                     <div class="text-white">
                                         <div class="flex items-center justify-between">
-                                            <a
+                                            {!item.children && <a
                                                 href={item.link}
                                                 target={item.target || "_self"}
                                                 rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
@@ -140,11 +125,11 @@ const isCurrentPage = (link: string) => {
                                                 aria-current={isCurrentPage(item.link) ? 'page' : undefined}
                                             >
                                                 {item.name}
-                                            </a>
+                                            </a>}
                                             {item.children && (
                                                 <button
                                                     class:list={[
-                                                        'mobile-submenu-button p-2 -mr-2 rounded-md focus:outline-none focus:ring-2 focus:ring-nav-mobile-text-active',
+                                                        'mobile-submenu-button flex w-full items-center justify-between min-h-11 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-nav-mobile-text-active',
                                                         isCurrentPage(item.link)
                                                             ? 'text-nav-mobile-text-current'
                                                             : 'text-nav-mobile-text hover:text-nav-mobile-text-hover',
@@ -152,6 +137,7 @@ const isCurrentPage = (link: string) => {
                                                     aria-label={`Toggle ${item.name} submenu`}
                                                     aria-expanded="false"
                                                 >
+                                                    {item.name}
                                                     <ChevronDown
                                                         size={16}
                                                         class="transform transition-transform duration-200"
@@ -160,9 +146,9 @@ const isCurrentPage = (link: string) => {
                                             )}
                                         </div>
                                         {item.children && (
-                                            <ul class="mobile-submenu ml-4 mt-2 space-y-2 hidden" role="menu">
+                                            <ul class="mobile-submenu ml-4 mt-2 space-y-2 hidden">
                                                 {item.children.map((child) => (
-                                                    <li role="none">
+                                                    <li>
                                                         <a
                                                             href={child.link}
                                                             target={child.target || "_self"}
@@ -173,7 +159,6 @@ const isCurrentPage = (link: string) => {
                                                                     ? 'text-nav-mobile-text-current font-semibold'
                                                                     : 'text-nav-mobile-text hover:text-nav-mobile-text-hover',
                                                             ]}
-                                                            role="menuitem"
                                                             aria-current={
                                                                 isCurrentPage(child.link) ? 'page' : undefined
                                                             }
@@ -201,104 +186,43 @@ const isCurrentPage = (link: string) => {
 </header>
 
 <script>
-    // Desktop Menu
-    const desktopMenuItems = document.querySelectorAll('.group');
-
-    desktopMenuItems.forEach((item) => {
-        const link = item.querySelector('a');
-        const button = item.querySelector('button');
-        const submenu = item.querySelector('.submenu');
-        const submenuLinks = submenu?.querySelectorAll('a');
-
-        if (submenu && link && button) {
-            item.addEventListener('mouseenter', () => {
+    document.querySelectorAll('.desktop-submenu-toggle').forEach((button) => {
+        const item = button.closest('li');
+        const submenu = item?.querySelector('.submenu');
+        if (!item || !submenu) return;
+        const links = Array.from(submenu.querySelectorAll<HTMLAnchorElement>('a'));
+        button.addEventListener('click', () => {
+            if (button.getAttribute('aria-expanded') === 'true') hideSubmenu(submenu, button);
+            else showSubmenu(submenu, button);
+        });
+        item.addEventListener('keydown', (event) => {
+            if (!(event instanceof KeyboardEvent)) return;
+            const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+            if (event.key === 'Escape') {
+                hideSubmenu(submenu, button);
+                (button as HTMLElement).focus();
+            } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
                 showSubmenu(submenu, button);
-            });
-
-            item.addEventListener('mouseleave', () => {
-                hideSubmenu(submenu, button);
-            });
-
-            link.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowDown' && item.children) {
-                    e.preventDefault();
-                    showSubmenu(submenu, button);
-                    submenuLinks?.[0]?.focus();
-                }
-            });
-
-            button.addEventListener('click', (e) => {
-                if (item.children) {
-                    e.preventDefault();
-                    const isExpanded = button.getAttribute('aria-expanded') === 'true';
-                    if (isExpanded) {
-                        hideSubmenu(submenu, button);
-                    } else {
-                        showSubmenu(submenu, button);
-                        submenuLinks?.[0]?.focus();
-                    }
-                }
-            });
-
-            button.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowDown' && item.children) {
-                    e.preventDefault();
-                    showSubmenu(submenu, button);
-                    submenuLinks?.[0]?.focus();
-                }
-            });
-
-            link.addEventListener('focus', () => {
-                hideSubmenu(submenu, button);
-            });
-
-            submenuLinks?.forEach((submenuLink, index) => {
-                submenuLink.addEventListener('keydown', (e) => {
-                    const lastIndex = submenuLinks.length - 1;
-
-                    switch (e.key) {
-                        case 'ArrowDown':
-                            e.preventDefault();
-                            if (index < lastIndex) {
-                                submenuLinks[index + 1].focus();
-                            }
-                            break;
-                        case 'ArrowUp':
-                            e.preventDefault();
-                            if (index > 0) {
-                                submenuLinks[index - 1].focus();
-                            } else {
-                                link.focus();
-                                hideSubmenu(submenu, button);
-                            }
-                            break;
-                        case 'Escape':
-                            e.preventDefault();
-                            hideSubmenu(submenu, button);
-                            link.focus();
-                            break;
-                        case 'Tab':
-                            hideSubmenu(submenu, button);
-                            break;
-                    }
-                });
-            });
-
-            document.addEventListener('focusin', (e) => {
-                if (item && !item.contains(e.target)) {
-                    hideSubmenu(submenu, button);
-                }
-            });
-        }
+                const next = event.key === 'ArrowDown' ? (index + 1) % links.length : (index <= 0 ? links.length - 1 : index - 1);
+                links[next]?.focus();
+            }
+        });
+        document.addEventListener('focusin', (event) => {
+            if (event.target instanceof Node && !item.contains(event.target)) hideSubmenu(submenu, button);
+        });
+        document.addEventListener('click', (event) => {
+            if (event.target instanceof Node && !item.contains(event.target)) hideSubmenu(submenu, button);
+        });
     });
 
-    function showSubmenu(submenu, button) {
+    function showSubmenu(submenu: Element, button: Element) {
         submenu.classList.remove('invisible', 'opacity-0');
         submenu.classList.add('visible', 'opacity-100');
         button.setAttribute('aria-expanded', 'true');
     }
 
-    function hideSubmenu(submenu, button) {
+    function hideSubmenu(submenu: Element, button: Element) {
         submenu.classList.add('invisible', 'opacity-0');
         submenu.classList.remove('visible', 'opacity-100');
         button.setAttribute('aria-expanded', 'false');
@@ -323,27 +247,64 @@ const isCurrentPage = (link: string) => {
     const menuIcon = document.querySelector('.menu-icon');
     const closeIcon = document.querySelector('.close-icon');
 
-    mobileMenuButton?.addEventListener('click', () => {
-        const isHidden = mobileMenu?.classList.contains('hidden');
+    let closeMenuTimer: ReturnType<typeof setTimeout> | undefined;
+    let previousOverflow = '';
 
-        if (isHidden) {
+    function setMobileMenuOpen(open: boolean) {
+        if (!mobileMenu || !mobileMenuButton) return;
+        clearTimeout(closeMenuTimer);
+        mobileMenuButton.setAttribute('aria-expanded', String(open));
+        menuIcon?.classList.toggle('hidden', open);
+        closeIcon?.classList.toggle('hidden', !open);
+        if (open) {
+            previousOverflow = document.body.style.overflow;
             document.body.style.overflow = 'hidden';
-            mobileMenu?.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                mobileMenu?.classList.remove('opacity-0', 'scale-95'); 
-                mobileMenu?.classList.add('opacity-100', 'scale-100');
-            });
-            menuIcon?.classList.add('hidden');
-            closeIcon?.classList.remove('hidden');
+            mobileMenu.classList.remove('hidden', 'opacity-0', 'scale-95');
+            mobileMenu.classList.add('opacity-100', 'scale-100');
+            mobileMenu.querySelector<HTMLElement>('a, button')?.focus();
         } else {
-            document.body.style.overflow = '';
-            mobileMenu?.classList.add('opacity-0', 'scale-95');
-            mobileMenu?.classList.remove('opacity-100', 'scale-100');
-            setTimeout(() => {
-                mobileMenu?.classList.add('hidden');
-            }, 200);
-            menuIcon?.classList.remove('hidden');
-            closeIcon?.classList.add('hidden');
+            document.body.style.overflow = previousOverflow;
+            mobileMenu.classList.add('opacity-0', 'scale-95');
+            mobileMenu.classList.remove('opacity-100', 'scale-100');
+            closeMenuTimer = setTimeout(() => mobileMenu.classList.add('hidden'), 200);
+            if (mobileMenu.contains(document.activeElement)) {
+                (mobileMenuButton as HTMLElement).focus();
+            }
+        }
+    }
+
+    mobileMenuButton?.addEventListener('click', () => {
+        setMobileMenuOpen(mobileMenuButton.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (mobileMenuButton?.getAttribute('aria-expanded') !== 'true') return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            setMobileMenuOpen(false);
+        }
+        if (event.key === 'Tab') {
+            const controls = [mobileMenuButton, ...Array.from(
+                mobileMenu?.querySelectorAll<HTMLElement>('a, button') || []
+            )].filter((element): element is HTMLElement =>
+                element instanceof HTMLElement && element.getClientRects().length > 0
+            );
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+            }
+        }
+    });
+
+    const desktopViewport = window.matchMedia('(min-width: 96rem)');
+    desktopViewport.addEventListener('change', () => {
+        if (desktopViewport.matches && mobileMenuButton?.getAttribute('aria-expanded') === 'true') {
+            setMobileMenuOpen(false);
         }
     });
 
@@ -351,9 +312,9 @@ const isCurrentPage = (link: string) => {
     // Text Resize Feature
     // =====================
 
-    function setTextSize(size) {
+    function setTextSize(size: number) {
       document.documentElement.style.fontSize = size + "px";
-      localStorage.setItem("textSize", size);
+      localStorage.setItem("textSize", String(size));
     }
 
     function getCurrentSize() {

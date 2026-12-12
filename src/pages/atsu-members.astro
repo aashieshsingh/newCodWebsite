@@ -14,11 +14,11 @@ const team = [
 ---
 
 <Layout title="ATSU Members" description="Meet the AIIMS Technical Support Unit supporting the MINErVA network.">
-  <section class="pt-[150px] pb-16 bg-gray-50">
+  <section class="pt-[150px] pb-16 bg-background-light">
 
     <div class="max-w-6xl mx-auto px-4 space-y-8">
 
-      <h2 class="text-3xl font-semibold text-center text-gray-900">
+      <h2 class="text-3xl font-semibold text-center text-body-base">
         AIIMS Technical Support Unit - Members
       </h2>
 
@@ -35,8 +35,8 @@ const team = [
         {team.map((member, index) => (
           <div
             class={`border-b border-gray-200 ${
-              index % 2 === 0 ? "bg-white" : "bg-gray-50"
-            } hover:bg-blue-50 transition`}
+              index % 2 === 0 ? "bg-white" : "bg-background-light"
+            } hover:bg-background-light transition`}
           >
 
             <!-- Desktop View -->
@@ -49,13 +49,13 @@ const team = [
             <!-- Mobile View -->
             <div class="md:hidden p-4 space-y-2 text-sm bg-white">
               <div>
-                <span class="font-medium text-gray-800">Name:</span> {member.name}
+                <span class="font-medium text-body-base">Name:</span> {member.name}
               </div>
               <div>
-                <span class="font-medium text-gray-800">Designation:</span> {member.role}
+                <span class="font-medium text-body-base">Designation:</span> {member.role}
               </div>
               <div>
-                <span class="font-medium text-gray-800">Institution:</span> {member.institution}
+                <span class="font-medium text-body-base">Institution:</span> {member.institution}
               </div>
             </div>
 

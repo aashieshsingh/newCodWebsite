@@ -1,6 +1,14 @@
 // src/data/menu.ts
 
-export const headerMenu = [
+interface MenuItem {
+    name: string;
+    link: string;
+    target?: string;
+    showArrow?: boolean;
+    children?: MenuItem[];
+}
+
+export const headerMenu: MenuItem[] = [
     { name: 'Home', link: '/' },
     { name: 'About', link: '/about' },
     { name: 'Team', link: '/team' },

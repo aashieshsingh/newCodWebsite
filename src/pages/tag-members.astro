@@ -26,11 +26,11 @@ const tagMembers = [
 ---
 
 <Layout title="TAG Members" description="View the MINErVA Technical Advisory Group membership and listed affiliations.">
-  <section class="pt-[150px] pb-16 bg-gray-50">
+  <section class="pt-[150px] pb-16 bg-background-light">
 
     <div class="max-w-6xl mx-auto px-4 space-y-8">
 
-      <h2 class="text-3xl font-semibold text-center text-gray-900">
+      <h2 class="text-3xl font-semibold text-center text-body-base">
         TAG Members
       </h2>
 
@@ -46,8 +46,8 @@ const tagMembers = [
         {tagMembers.map((m, index) => (
           <div
             class={`border-b border-gray-200 ${
-              index % 2 === 0 ? "bg-white" : "bg-gray-50"
-            } hover:bg-blue-50 transition`}
+              index % 2 === 0 ? "bg-white" : "bg-background-light"
+            } hover:bg-background-light transition`}
           >
 
             <!-- Desktop -->
@@ -58,8 +58,8 @@ const tagMembers = [
 
             <!-- Mobile -->
             <div class="md:hidden p-4 space-y-2 text-sm bg-white">
-              <div><span class="font-medium text-gray-800">Name:</span> {m.name}</div>
-              <div><span class="font-medium text-gray-800">Designation:</span> {m.designation}</div>
+              <div><span class="font-medium text-body-base">Name:</span> {m.name}</div>
+              <div><span class="font-medium text-body-base">Designation:</span> {m.designation}</div>
             </div>
 
           </div>

@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 
   return albums.map((album) => ({
     params: {
-      album: album.slug ?? album.id,
+      album: album.id,
     },
   }));
 }
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 const { album } = Astro.params;
 
 const mainAlbums = await getCollection("albums");
-const mainAlbum = mainAlbums.find((a) => (a.slug ?? a.id) === album);
+const mainAlbum = mainAlbums.find((a) => a.id === album);
 
 const subalbums = await getCollection("subalbums");
 

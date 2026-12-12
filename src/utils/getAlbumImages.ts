@@ -4,7 +4,8 @@ export function getAlbumImages(album: string, subalbum: string) {
     "/src/content/albums/**/*.{jpg,jpeg,png,webp,avif}",
     {
       eager: true,
-      as: "url",
+      query: "?url",
+      import: "default",
     }
   );
 

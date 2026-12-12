@@ -67,10 +67,11 @@ const fullCanonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
 	<!-- ⭐ UPDATED BODY (footer fix applied) -->
 	<body data-theme={theme} class="min-h-screen flex flex-col">
+		<a href="#main-content" class="skip-link">Skip to main content</a>
 		<Header />
 
 		<!-- ⭐ UPDATED WRAPPER FOR CONTENT -->
-		<main class="flex-1">
+		<main id="main-content" tabindex="-1" class="flex-1">
 			<slot />
 		</main>
 
@@ -95,6 +96,7 @@ const fullCanonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 			import AOS from 'aos';
 			AOS.init({
 				duration: 800,
+                disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 				once: true,
 			});
 		</script>

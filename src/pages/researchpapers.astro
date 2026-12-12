@@ -24,9 +24,9 @@ const papers = [
   <InnerHero content={heroContent} />
 
   <!-- Breadcrumb -->
-  <nav class="bg-gray-100 border-b border-gray-300">
-    <div class="max-w-5xl mx-auto px-4 py-2 text-sm text-gray-600">
-      <a href="/" class="text-blue-700 hover:underline">Home</a> &gt;
+  <nav class="bg-background-light border-b border-gray-300">
+    <div class="max-w-5xl mx-auto px-4 py-2 text-sm text-body-base">
+      <a href="/" class="text-primary hover:underline">Home</a> &gt;
       <span>Research Papers</span>
     </div>
   </nav>
@@ -37,7 +37,7 @@ const papers = [
     <p class="leading-relaxed">Publications from AIIMS New Delhi on the MINErVA programme.</p>
     <ol class="list-decimal pl-6 space-y-6">
       {papers.map((item) => (
-        <li class="text-base leading-relaxed"><a href={item.link} target="_blank" rel="noopener noreferrer" class="text-blue-700 underline underline-offset-4">{item.title}</a></li>
+        <li class="text-base leading-relaxed"><a href={item.link} target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4">{item.title}</a></li>
       ))}
     </ol>
   </section>

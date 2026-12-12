@@ -19,9 +19,9 @@ const documents = [
   <InnerHero content={heroContent} />
 
   <!-- Breadcrumb -->
-  <nav class="bg-gray-100 border-b border-gray-300">
-    <div class="max-w-5xl mx-auto px-4 py-2 text-sm text-gray-600">
-      <a href="/" class="text-blue-700 hover:underline">Home</a> &gt; 
+  <nav class="bg-background-light border-b border-gray-300">
+    <div class="max-w-5xl mx-auto px-4 py-2 text-sm text-body-base">
+      <a href="/" class="text-primary hover:underline">Home</a> &gt;
       <span>Documents</span>
     </div>
   </nav>
@@ -34,9 +34,9 @@ const documents = [
         target="_blank"
         rel="noopener noreferrer"
         download
-        class="block p-6 bg-gray-100 rounded-xl shadow hover:bg-gray-200 hover:shadow-md transition flex items-center justify-between"
+        class="block p-6 bg-background-light rounded-xl shadow hover:bg-gray-200 hover:shadow-md transition flex items-center justify-between"
       >
-        <span class="text-lg font-semibold text-gray-800">{doc.title}</span>
+        <span class="text-lg font-semibold text-body-base">{doc.title}</span>
 
         <!-- Download Icon (Heroicons) -->
         <svg xmlns="http://www.w3.org/2000/svg" 
@@ -44,7 +44,7 @@ const documents = [
              viewBox="0 0 24 24" 
              stroke-width="1.5" 
              stroke="currentColor" 
-             class="w-6 h-6 text-gray-700">
+             class="w-6 h-6 text-body-base">
           <path stroke-linecap="round" stroke-linejoin="round" 
                 d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M7.5 12l4.5 4.5m0 0l4.5-4.5m-4.5 4.5V3">
           </path>

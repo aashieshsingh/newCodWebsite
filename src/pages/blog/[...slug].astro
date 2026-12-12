@@ -75,7 +75,7 @@ const seoImage = configuredImage && /^(https?:\/\/|\/)/.test(configuredImage)
   <article class="site-container--small mx-auto px-4 prose relative z-10 pb-base">
     <div class="mt-42 mb-12 text-center">
       <h1>{post.data.title}</h1>
-      <div class="flex items-center justify-center gap-4 text-gray-600">
+      <div class="flex items-center justify-center gap-4 text-body-base">
         <Date date={post.data.publishDate} />
         {post.data.categories && (
           <div class="flex flex-wrap gap-2">
@@ -142,14 +142,14 @@ const seoImage = configuredImage && /^(https?:\/\/|\/)/.test(configuredImage)
       <nav class="mt-16 flex justify-between items-center border-t pt-8">
         {prevPost ? (
           <a href={`/blog/${prevPost.id}`} class="text-left group">
-            <p class="text-sm text-gray-500">← Previous Post</p>
+            <p class="text-sm text-body-base">← Previous Post</p>
             <p class="text-lg font-semibold group-hover:text-primary transition">{prevPost.data.title}</p>
           </a>
         ) : <div></div>}
 
         {nextPost && (
           <a href={`/blog/${nextPost.id}`} class="text-right group">
-            <p class="text-sm text-gray-500">Next Post →</p>
+            <p class="text-sm text-body-base">Next Post →</p>
             <p class="text-lg font-semibold group-hover:text-primary transition">{nextPost.data.title}</p>
           </a>
         )}

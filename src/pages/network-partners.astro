@@ -16,10 +16,10 @@ for (const row of data) {
 ---
 
 <Layout title="Network Partners" description="Explore the institutions participating in the MINErVA network across India.">
-  <section class="pt-[150px] pb-16 bg-gray-50">
+  <section class="pt-[150px] pb-16 bg-background-light">
         
     <div class="max-w-6xl mx-auto px-4 space-y-8">
-        <h2 class="text-3xl font-semibold text-center text-gray-900">
+        <h2 class="text-3xl font-semibold text-center text-body-base">
         Network Partners
       </h2>
       <div class="shadow-lg rounded-2xl border border-gray-200 overflow-hidden">
@@ -35,9 +35,8 @@ for (const row of data) {
         {uniqueRows.map((row, index) => (
           <div
             class={`border-b border-gray-200 ${
-              index % 2 === 0 ? "bg-white" : "bg-gray-50"
-            } hover:bg-blue-50 transition`}
-            key={index}
+              index % 2 === 0 ? "bg-white" : "bg-background-light"
+            } hover:bg-background-light transition`}
           >
 
             <!-- Desktop Layout -->
@@ -49,9 +48,9 @@ for (const row of data) {
 
             <!-- Mobile Card Layout -->
             <div class="md:hidden p-4 space-y-2 text-sm bg-white">
-              <div><span class="font-medium text-gray-800">State:</span> {row.State}</div>
-              <div><span class="font-medium text-gray-800">District:</span> {row.District}</div>
-              <div><span class="font-medium text-gray-800">Institute:</span> {row.Institute}</div>
+              <div><span class="font-medium text-body-base">State:</span> {row.State}</div>
+              <div><span class="font-medium text-body-base">District:</span> {row.District}</div>
+              <div><span class="font-medium text-body-base">Institute:</span> {row.Institute}</div>
             </div>
 
           </div>
