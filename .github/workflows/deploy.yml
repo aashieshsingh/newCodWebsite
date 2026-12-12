@@ -58,6 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s dist/index.html
+          test -d dist/_astro
           lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_SERVER:21" -e "
             set cmd:fail-exit yes;
             set ftp:ssl-force yes;
@@ -67,6 +68,7 @@ jobs:
             set net:timeout 30;
             set net:max-retries 2;
             cd $FTP_REMOTE_DIR;
-            mirror --reverse --parallel=2 --verbose ./dist/ ./;
+            mirror --reverse --no-perms --parallel=2 --verbose ./dist/_astro/ ./_astro/;
+            mirror --reverse --no-perms --parallel=2 --verbose --exclude-glob '_astro/' ./dist/ ./;
             bye;
           "
