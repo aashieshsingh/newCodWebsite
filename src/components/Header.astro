@@ -32,20 +32,20 @@ const isCurrentPage = (link: string) => {
     <div class="site-container mx-auto px-4 mt-4">
         <div class="flex justify-between items-center site-header-surface py-4 rounded-lg px-4 border-black border">
             <Logo />
-            <nav class="relative flex items-center gap-2 2xl:gap-6 2xl:flex-1 2xl:ml-16" aria-label="Site Navigation">
+            <nav class="relative flex items-center gap-2 xl:gap-3 2xl:gap-6 xl:flex-1 xl:ml-6 2xl:ml-16" aria-label="Site Navigation">
                 {/* Desktop Menu */}
-                <ul class="hidden 2xl:flex 2xl:flex-1 2xl:justify-between 2xl:gap-2 items-center">
+                <ul class="hidden xl:flex xl:flex-1 xl:justify-between xl:gap-2 items-center">
                     {
                         headerMenu.map((item, index) => (
                             <li class="relative group">
                                 <div class="flex items-center gap-1">
                                     {item.children ? (
-                                        <button type="button" class="desktop-submenu-toggle inline-flex items-center gap-1 text-small font-medium rounded-md px-2 py-2 text-nav-text hover:text-nav-text-hover" aria-expanded="false" aria-controls={`submenu-${index}`}>
+                                        <button type="button" class="desktop-submenu-toggle inline-flex items-center gap-1 text-small font-medium rounded-md px-1 2xl:px-2 py-2 whitespace-nowrap text-nav-text hover:text-nav-text-hover" aria-expanded="false" aria-controls={`submenu-${index}`}>
                                             {item.name}<ChevronDown size={16} aria-hidden="true" />
                                         </button>
                                     ) : (
                                         <a href={item.link} target={item.target || '_self'} rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
-                                            class:list={['text-small font-medium rounded-md px-2 py-2 whitespace-nowrap', item.name === 'Login' && 'border-2 border-primary', isCurrentPage(item.link) ? 'text-nav-text-current font-semibold' : 'text-nav-text hover:text-nav-text-hover']}
+                                            class:list={['text-small font-medium rounded-md px-1 2xl:px-2 py-2 whitespace-nowrap', item.name === 'Login' && 'border-2 border-primary', isCurrentPage(item.link) ? 'text-nav-text-current font-semibold' : 'text-nav-text hover:text-nav-text-hover']}
                                             aria-current={isCurrentPage(item.link) ? 'page' : undefined}>
                                             {item.name}
                                         </a>
@@ -88,7 +88,7 @@ const isCurrentPage = (link: string) => {
 
                 {/* Mobile Menu Button */}
                 <button
-                    class="mobile-menu-button relative z-30 p-2 border-none cursor-pointer bg-transparent 2xl:hidden"
+                    class="mobile-menu-button relative z-30 p-2 border-none cursor-pointer bg-transparent xl:hidden"
                     aria-label="Toggle Menu"
                     aria-controls="mobile-menu"
                     aria-expanded="false"
@@ -104,7 +104,7 @@ const isCurrentPage = (link: string) => {
                 {/* Mobile Menu Panel */}
                 <div
                     id="mobile-menu"
-                    class="mobile-menu fixed inset-0 z-20 px-8 pt-20 bg-primary 2xl:hidden hidden opacity-0 scale-95 transform transition-all duration-200 ease-out overflow-y-auto"
+                    class="mobile-menu fixed inset-0 z-20 px-8 pt-20 bg-primary xl:hidden hidden opacity-0 scale-95 transform transition-all duration-200 ease-out overflow-y-auto"
                 >
                     <ul class="flex flex-col gap-4">
                         {
@@ -301,7 +301,7 @@ const isCurrentPage = (link: string) => {
         }
     });
 
-    const desktopViewport = window.matchMedia('(min-width: 96rem)');
+    const desktopViewport = window.matchMedia('(min-width: 80rem)');
     desktopViewport.addEventListener('change', () => {
         if (desktopViewport.matches && mobileMenuButton?.getAttribute('aria-expanded') === 'true') {
             setMobileMenuOpen(false);
