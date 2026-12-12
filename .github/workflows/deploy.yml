@@ -1,0 +1,72 @@
+name: Deploy website to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR }}
+    steps:
+      - name: Check deployment settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          for setting in FTP_SERVER FTP_USERNAME LFTP_PASSWORD FTP_REMOTE_DIR; do
+            if [[ -z "${!setting}" ]]; then
+              echo "::error::Missing $setting. Configure GitHub Actions secrets and FTP_REMOTE_DIR first."
+              exit 1
+            fi
+          done
+          if [[ ! "$FTP_REMOTE_DIR" =~ ^/[a-zA-Z0-9_./-]*$ ]] || [[ "$FTP_REMOTE_DIR" == *..* ]]; then
+            echo "::error::FTP_REMOTE_DIR must be an absolute path inside the FTP account, without '..' or spaces."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+
+      - name: Install FTPS client
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Upload built website over explicit FTPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_SERVER:21" -e "
+            set cmd:fail-exit yes;
+            set ftp:ssl-force yes;
+            set ftp:ssl-protect-data yes;
+            set ssl:verify-certificate yes;
+            set ftp:passive-mode yes;
+            set net:timeout 30;
+            set net:max-retries 2;
+            cd $FTP_REMOTE_DIR;
+            mirror --reverse --parallel=2 --verbose ./dist/ ./;
+            bye;
+          "
